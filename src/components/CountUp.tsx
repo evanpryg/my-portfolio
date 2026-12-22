@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
+import { useMotionPreference } from "@/lib/useMotionPreference";
 
 /** Counts from 0 up to `to` the first time it scrolls into view. */
 export function CountUp({
@@ -17,8 +18,8 @@ export function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const [value, setValue] = useState(reduce ? to : 0);
+  const reduce = useMotionPreference();
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
     if (!inView || reduce) return;

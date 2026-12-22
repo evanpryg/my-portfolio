@@ -1,11 +1,14 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
+import { ui } from "@/data/i18n";
+import type { Lang } from "@/data/types";
 import { AnimatedText } from "./AnimatedText";
 import { WhatsappIcon } from "./icons";
 import { Reveal } from "./Reveal";
 
-export function Contact() {
+export function Contact({ lang }: { lang: Lang }) {
+  const t = ui[lang];
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-surface/40 px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -14,12 +17,12 @@ export function Contact() {
       </div>
 
       <Reveal>
-        <p className="eyebrow">Contact</p>
+        <p className="eyebrow">{t.contactEyebrow}</p>
       </Reveal>
 
       <AnimatedText
         as="h2"
-        text="Let’s build something that matters."
+        text={t.contactTitle}
         by="word"
         stagger={0.05}
         className="mt-4 block max-w-3xl text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.025em] sm:text-4xl lg:text-5xl"
@@ -27,8 +30,7 @@ export function Contact() {
 
       <Reveal delay={0.05}>
         <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-secondary">
-          Open to collaboration on EdTech, school systems, applied AI, and digital
-          products — and always happy to talk about teaching mathematics.
+          {t.contactLead}
         </p>
       </Reveal>
 
@@ -42,7 +44,7 @@ export function Contact() {
             className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-base transition-transform hover:scale-[1.03]"
           >
             <WhatsappIcon size={15} />
-            Chat on WhatsApp
+            {t.whatsapp}
             <ArrowUpRight
               size={14}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -53,7 +55,7 @@ export function Contact() {
             className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-6 py-3.5 text-sm font-semibold text-primary backdrop-blur transition-colors hover:border-accent/60 hover:bg-surface"
           >
             <Mail size={15} className="text-accent" />
-            Send an email
+            {t.email}
           </a>
           <span className="inline-flex items-center gap-2 text-[13px] text-secondary">
             <MapPin size={14} className="text-accent" />
@@ -74,7 +76,7 @@ export function Contact() {
                 <Mail size={16} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-secondary">
+                <span className="block text-xs uppercase tracking-wide text-secondary">
                   Email
                 </span>
                 <span className="mt-0.5 block truncate text-[14px] font-medium text-primary">
@@ -96,7 +98,7 @@ export function Contact() {
                   <s.icon size={16} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] uppercase tracking-[0.14em] text-secondary">
+                  <span className="block text-xs uppercase tracking-wide text-secondary">
                     {s.label}
                   </span>
                   <span className="mt-0.5 block truncate text-[14px] font-medium text-primary">

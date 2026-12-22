@@ -1,33 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "@/lib/useMotionPreference";
+import { ArrowDown, ArrowUpRight, FileDown, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { ui } from "@/data/i18n";
+import type { Lang } from "@/data/types";
 import { AnimatedText } from "./AnimatedText";
 import { CountUp } from "./CountUp";
 import { SocialRail } from "./SocialRail";
 
-const liveCount = projects.filter((p) => p.status === "Live").length;
+const liveCount = projects.filter((p) => p.status === "Live" && p.liveUrl).length;
+const mediaCount = projects.filter((p) => p.category === "media").length;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function Hero() {
-  const reduce = useReducedMotion();
+export function Hero({ lang }: { lang: Lang }) {
+  const t = ui[lang];
+  const reduce = useMotionPreference();
 
-  const rise = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: EASE },
-        };
+  // Same props either way, so server and client markup match; reduced motion
+  // only removes the duration.
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.8, delay, ease: EASE },
+  });
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 sm:pt-32"
+      className="relative flex items-center overflow-hidden pt-28 pb-14 sm:pt-32 lg:min-h-[88svh]"
     >
       {/* Animated background */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -44,7 +48,7 @@ export function Hero() {
           <div>
             <motion.div
               {...rise(0)}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-[12px] text-secondary backdrop-blur"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs text-secondary backdrop-blur"
             >
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
@@ -83,10 +87,10 @@ export function Hero() {
               {...rise(0.62)}
               className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium uppercase tracking-[0.16em] text-secondary sm:text-sm"
             >
-              {profile.roles.map((r, i) => (
+              {profile.roles[lang].map((r, i) => (
                 <span key={r} className="flex items-center gap-3">
                   {r}
-                  {i < profile.roles.length - 1 && (
+                  {i < profile.roles[lang].length - 1 && (
                     <span aria-hidden className="text-line">
                       |
                     </span>
@@ -97,7 +101,7 @@ export function Hero() {
 
             <AnimatedText
               as="h2"
-              text="Turning Ideas Into Digital Experiences That Matter."
+              text={profile.headline[lang]}
               by="word"
               trigger="mount"
               stagger={0.05}
@@ -107,9 +111,9 @@ export function Hero() {
 
             <motion.p
               {...rise(1.05)}
-              className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-secondary sm:text-lg"
+              className="mt-5 max-w-xl text-pretty text-[1rem] leading-relaxed text-secondary sm:text-lg"
             >
-              {profile.intro}
+              {profile.intro[lang]}
             </motion.p>
 
             <motion.div {...rise(1.18)} className="mt-8 flex flex-wrap items-center gap-3">
@@ -117,7 +121,7 @@ export function Hero() {
                 href="#work"
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-base transition-transform hover:scale-[1.03]"
               >
-                View My Work
+                {t.viewWork}
                 <ArrowDown
                   size={16}
                   className="transition-transform group-hover:translate-y-0.5"
@@ -127,13 +131,19 @@ export function Hero() {
                 href="#contact"
                 className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-6 py-3.5 text-sm font-semibold text-primary backdrop-blur transition-colors hover:border-accent/60 hover:bg-surface"
               >
-                Let&rsquo;s Connect
+                {t.connect}
                 <ArrowUpRight
                   size={16}
                   className="text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </a>
             </motion.div>
+
+            {profile.cv && (
+              <a href={profile.cv} download className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent">
+                <FileDown size={16} /> {t.cv}
+              </a>
+            )}
 
             <motion.div {...rise(1.28)} className="mt-7">
               <SocialRail />
@@ -144,15 +154,15 @@ export function Hero() {
               className="mt-9 grid max-w-lg grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line"
             >
               {[
-                { v: projects.length, l: "Projects built" },
-                { v: liveCount, l: "Live & verified" },
-                { v: 16, l: "Learning modules" },
+                { v: projects.length, l: t.stats[0] },
+                { v: liveCount, l: t.stats[1] },
+                { v: mediaCount, l: t.stats[2] },
               ].map((s) => (
                 <div key={s.l} className="bg-base px-4 py-5 text-center sm:px-5">
                   <dt className="text-2xl font-bold tabular-nums tracking-tight text-primary sm:text-3xl">
                     <CountUp to={s.v} />
                   </dt>
-                  <dd className="mt-1.5 text-[11px] uppercase tracking-[0.12em] text-secondary">
+                  <dd className="mt-1.5 text-xs uppercase tracking-wide text-secondary">
                     {s.l}
                   </dd>
                 </div>
@@ -162,13 +172,9 @@ export function Hero() {
 
           {/* Portrait */}
           <motion.div
-            {...(reduce
-              ? {}
-              : {
-                  initial: { opacity: 0, scale: 0.95, y: 20 },
-                  animate: { opacity: 1, scale: 1, y: 0 },
-                  transition: { duration: 1.1, delay: 0.35, ease: EASE },
-                })}
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={reduce ? { duration: 0 } : { duration: 1.1, delay: 0.35, ease: EASE }}
             className="relative mx-auto w-full max-w-[22rem] sm:max-w-sm lg:max-w-none"
           >
             {/* Glow behind the cut-out */}

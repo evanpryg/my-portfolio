@@ -31,7 +31,7 @@ export function Section({
           <div className="hairline" />
         </div>
       )}
-      <div className="shell py-20 sm:py-28 lg:py-36">
+      <div className="shell py-16 sm:py-24">
         <Reveal>
           <p className="eyebrow">{eyebrow}</p>
         </Reveal>
@@ -44,12 +44,12 @@ export function Section({
         />
         {lead && (
           <Reveal delay={0.12}>
-            <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-secondary sm:text-lg">
+            <p className="mt-5 max-w-2xl text-pretty text-[1rem] leading-relaxed text-secondary sm:text-lg">
               {lead}
             </p>
           </Reveal>
         )}
-        <div className="mt-12 sm:mt-16">{children}</div>
+        <div className="mt-10 sm:mt-12">{children}</div>
       </div>
     </section>
   );

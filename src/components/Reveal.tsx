@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "@/lib/useMotionPreference";
 import type { ReactNode } from "react";
 
 interface RevealProps {
@@ -22,7 +23,7 @@ export function Reveal({
   className,
   as = "div",
 }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const MotionTag = motion[as];
 
   if (reduce) {

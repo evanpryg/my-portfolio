@@ -13,7 +13,7 @@ export function SocialRail({ className }: { className?: string }) {
             rel="noopener noreferrer"
             aria-label={`${s.label} — ${s.handle}`}
             title={`${s.label} · ${s.handle}`}
-            className="group grid size-9 place-items-center rounded-lg border border-line bg-surface/60 text-secondary backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface hover:text-accent"
+            className="group grid size-11 place-items-center rounded-lg border border-line bg-surface/60 text-secondary backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface hover:text-accent"
           >
             <s.icon size={15} />
           </a>

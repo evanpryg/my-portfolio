@@ -17,12 +17,23 @@ export const profile = {
   name: "Moh. Evan Prayoga, S.Pd.",
   shortName: "Evan Prayoga",
   displayName: "MOH. EVAN PRAYOGA",
-  roles: ["Educator", "Digital Innovator", "AI Enthusiast"],
-  headline: "Turning Ideas Into Digital Experiences That Matter.",
-  intro:
-    "Mathematics teacher by training, builder by instinct. I design and ship software that solves problems I meet in the classroom — exam systems, interactive learning media, teacher tooling, and AI-assisted workflows.",
+  roles: {
+    id: ["Guru Matematika", "Pengembang EdTech"],
+    en: ["Mathematics Teacher", "EdTech Developer"],
+  },
+  headline: {
+    id: "Mengubah ide menjadi pengalaman digital yang berarti.",
+    en: "Turning Ideas Into Digital Experiences That Matter.",
+  },
+  intro: {
+    id: "Saya mengajar matematika dan membuat perangkat lunak untuk kebutuhan kelas: sistem ujian, media belajar interaktif, dan alat bantu guru.",
+    en: "I teach mathematics and build software for classroom needs: exam systems, interactive learning media and teacher tooling.",
+  },
   location: "Sidoarjo, East Java, Indonesia",
-  education: "Bachelor's Degree in Mathematics Education (S.Pd.)",
+  education: {
+    id: "S1 Pendidikan Matematika (S.Pd.)",
+    en: "Bachelor's Degree in Mathematics Education (S.Pd.)",
+  },
 
   // Contact — see verification notes above.
   email: "pevan9111@gmail.com",
@@ -38,16 +49,23 @@ export const profile = {
   youtubeHandle: "@moh.evanprayoga4772",
   whatsapp: `https://wa.me/${WHATSAPP_E164}`,
   whatsappDisplay: "0858-0612-7246",
-  website: "", // unverified — leave empty to hide the link
+  website: "", // leave empty to hide the link
+
+  /** Put the file at public/assets/cv.pdf, then set "/assets/cv.pdf". */
+  cv: "",
 
   /** Cut-out portrait rendered in the Hero. */
-  portrait: "/assets/portrait.png",
+  portrait: "/assets/portrait-v2.png",
 } as const;
 
 export const seo = {
-  title: "Moh. Evan Prayoga — Educator, Digital Innovator & AI Enthusiast",
-  description:
-    "Portfolio of Moh. Evan Prayoga, S.Pd. — mathematics educator from Sidoarjo building EdTech platforms, interactive learning media, and AI-assisted tooling for schools.",
-  url: "https://evanprayoga.vercel.app",
-  siteName: "Moh. Evan Prayoga",
+  url: "https://evnpryg13.vercel.app",
+  title: {
+    id: "Moh. Evan Prayoga — Guru Matematika & Pengembang EdTech",
+    en: "Moh. Evan Prayoga — Mathematics Teacher & EdTech Developer",
+  },
+  description: {
+    id: "Portofolio Moh. Evan Prayoga, S.Pd., guru matematika dari Sidoarjo yang membuat sistem sekolah dan media belajar interaktif.",
+    en: "Portfolio of Moh. Evan Prayoga, S.Pd., a mathematics teacher from Sidoarjo building school systems and interactive learning media.",
+  },
 } as const;

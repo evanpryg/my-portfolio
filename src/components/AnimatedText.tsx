@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useMotionPreference } from "@/lib/useMotionPreference";
 import type { Transition } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +34,7 @@ export function AnimatedText({
   trigger = "view",
   as = "span",
 }: AnimatedTextProps) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   const Tag = as;
 
   if (reduce) return <Tag className={className}>{text}</Tag>;
@@ -93,7 +94,7 @@ export function Stagger({
   stagger?: number;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return <div className={className}>{children}</div>;
 
   return (
@@ -116,7 +117,7 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useMotionPreference();
   if (reduce) return <div className={className}>{children}</div>;
 
   return (
