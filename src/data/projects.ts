@@ -182,7 +182,7 @@ export const projects: Project[] = [
 ];
 
 /** Order of the featured cards on the home page. */
-const FEATURED_ORDER = ["teachmate", "examos", "kaih-smart-analytics", "pianoku", "serasi", "to-help"];
+const FEATURED_ORDER = ["teachmate", "kaih-smart-analytics", "serasi", "pianoku", "to-help", "examos"];
 
 export const featuredProjects = FEATURED_ORDER.map((s) => projects.find((x) => x.slug === s)!);
 

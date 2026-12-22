@@ -1,32 +1,41 @@
 import type { L } from "./types";
 
-/**
- * Achievements shown directly under the hero.
- * Source: the personal-branding deck in "WEBAPP PORTFOLIO".
- * CONFIRM each one. Add `proofUrl` (certificate link) to make it clickable,
- * or delete the entry if it is not accurate.
- */
-export const achievements: { year: string; title: L; proofUrl?: string }[] = [
-  { year: "2025", title: { id: "Juara 1 Guru Berprestasi Tingkat Kota", en: "1st Place, City Outstanding Teacher" } },
-  { year: "2024", title: { id: "Google Certified Educator Level 2", en: "Google Certified Educator Level 2" } },
-  { year: "2024", title: { id: "Finalis Inovasi Pembelajaran Digital", en: "Finalist, Digital Learning Innovation" } },
-  { year: "2023–2024", title: { id: "Pembina Olimpiade Matematika (OSNK)", en: "Mathematics Olympiad Coach (OSNK)" } },
-];
+export type RecordKind = "award" | "certificate" | "teaching" | "built";
 
-export const journey: { period: L; title: L; detail: L }[] = [
-  { period: { id: "Pendidikan", en: "Education" },
-    title: { id: "S1 Pendidikan Matematika", en: "Bachelor's in Mathematics Education" },
-    detail: { id: "Gelar S.Pd.", en: "S.Pd. degree." } },
-  { period: { id: "Mengajar", en: "Teaching" },
-    title: { id: "Guru Matematika & Wali Kelas", en: "Mathematics & Homeroom Teacher" },
-    detail: { id: "Juga membina olimpiade matematika.", en: "Also coaching the mathematics olympiad." } },
-  { period: { id: "Juni – Oktober 2026", en: "June – October 2026" },
-    title: { id: "16 media pembelajaran interaktif", en: "16 interactive learning modules" },
-    detail: { id: "Matematika, SAT Math, dan Informatika.", en: "Mathematics, SAT Math and informatics." } },
-  { period: { id: "Juli – Agustus 2026", en: "July – August 2026" },
-    title: { id: "Sistem untuk sekolah", en: "School systems" },
-    detail: { id: "TeachMate, CodeQuest, ExamOS, dan manajemen laboratorium.", en: "TeachMate, CodeQuest, ExamOS and laboratory management." } },
-  { period: { id: "Oktober – Desember 2026", en: "October – December 2026" },
+/**
+ * One record table: awards, certification, teaching and build milestones.
+ *
+ * Sources: the awards, certification and teaching rows come from Evan's own
+ * personal-branding deck and are NOT independently verified — confirm each
+ * before publishing, and add `proofUrl` to link a certificate. Build rows are
+ * dated from GitHub repository creation dates.
+ */
+export const records: { year: string; title: L; detail: L; kind: RecordKind; proofUrl?: string }[] = [
+  { year: "2026", kind: "built",
     title: { id: "Produk web dan AI", en: "Web products and AI" },
-    detail: { id: "Serasi, PianoKu, To Help, KAIH, dan Starlight.", en: "Serasi, PianoKu, To Help, KAIH and Starlight." } },
+    detail: { id: "Serasi, PianoKu, To Help, KAIH, Starlight", en: "Serasi, PianoKu, To Help, KAIH, Starlight" } },
+  { year: "2026", kind: "built",
+    title: { id: "Empat sistem untuk sekolah", en: "Four school systems" },
+    detail: { id: "TeachMate, CodeQuest, ExamOS, manajemen laboratorium", en: "TeachMate, CodeQuest, ExamOS, laboratory management" } },
+  { year: "2026", kind: "built",
+    title: { id: "Enam belas media pembelajaran", en: "Sixteen learning modules" },
+    detail: { id: "Matematika, SAT Math, dan Informatika", en: "Mathematics, SAT Math and informatics" } },
+  { year: "2025", kind: "award",
+    title: { id: "Juara 1 Guru Berprestasi", en: "1st Place, Outstanding Teacher" },
+    detail: { id: "Tingkat kota", en: "City level" } },
+  { year: "2024", kind: "certificate",
+    title: { id: "Google Certified Educator", en: "Google Certified Educator" },
+    detail: { id: "Level 2", en: "Level 2" } },
+  { year: "2024", kind: "award",
+    title: { id: "Finalis Inovasi Pembelajaran Digital", en: "Finalist, Digital Learning Innovation" },
+    detail: { id: "—", en: "—" } },
+  { year: "2023", kind: "teaching",
+    title: { id: "Pembina Olimpiade Matematika", en: "Mathematics Olympiad Coach" },
+    detail: { id: "OSNK, hingga 2024", en: "OSNK, through 2024" } },
+  { year: "—", kind: "teaching",
+    title: { id: "Guru Matematika & Wali Kelas", en: "Mathematics & Homeroom Teacher" },
+    detail: { id: "Sidoarjo, Jawa Timur", en: "Sidoarjo, East Java" } },
+  { year: "—", kind: "certificate",
+    title: { id: "S1 Pendidikan Matematika", en: "Bachelor's, Mathematics Education" },
+    detail: { id: "Gelar S.Pd.", en: "S.Pd." } },
 ];
