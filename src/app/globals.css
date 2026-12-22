@@ -109,3 +109,9 @@ body {
 
 /* Light-backed screenshots drop their white into the page. */
 @utility on-paper { mix-blend-mode: multiply; }
+
+/* Replayed each time the active step changes. */
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(0.9rem); }
+  to { opacity: 1; transform: none; }
+}

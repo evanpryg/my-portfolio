@@ -74,9 +74,10 @@ export const credits = [
  * the docs/ folders, the RLS migrations, the pgTAP tests, the phase notes
  * in the READMEs. Nothing here is aspirational.
  */
-export const steps: { title: L; detail: L }[] = [
+export const steps: { title: L; detail: L; flow: { id: string[]; en: string[] } }[] = [
   {
     title: { id: "Mulai dari masalah kelas", en: "Start from a classroom problem" },
+    flow: { id: ["Masalah di kelas", "Alat yang dipakai Senin"], en: ["A classroom problem", "A tool used on Monday"] },
     detail: {
       id: "Setiap sistem di halaman ini lahir dari pekerjaan yang saya lakukan sendiri tiap minggu: mengoreksi lembar jawaban, merekap nilai, menata jadwal ujian. Saya tidak membangun sesuatu yang tidak akan saya pakai hari Senin.",
       en: "Every system here began as work I do myself each week: marking answer sheets, reconciling grades, arranging exam schedules. I do not build what I will not use on Monday.",
@@ -84,6 +85,7 @@ export const steps: { title: L; detail: L }[] = [
   },
   {
     title: { id: "Tulis dulu, baru kode", en: "Write it down before writing code" },
+    flow: { id: ["PRD", "Model data", "Hak akses", "Kode"], en: ["PRD", "Data model", "Permissions", "Code"] },
     detail: {
       id: "PRD, model data, dan matriks hak akses ditulis lebih dulu dan disimpan di repositori sebagai acuan. Pada ExamOS dan CodeQuest, dokumen itulah yang dianggap benar ketika kode dan rencana berselisih.",
       en: "The PRD, the data model and the permissions matrix come first and live in the repository. In ExamOS and CodeQuest those documents are the source of truth when the code and the plan disagree.",
@@ -91,6 +93,7 @@ export const steps: { title: L; detail: L }[] = [
   },
   {
     title: { id: "Amankan di basis datanya", en: "Enforce it in the database" },
+    flow: { id: ["Kebijakan RLS", "Uji pgTAP", "Terbukti terisolasi"], en: ["RLS policy", "pgTAP test", "Isolation proven"] },
     detail: {
       id: "Isolasi antar guru dan antar siswa ditegakkan lewat row-level security di PostgreSQL, bukan hanya di antarmuka, lalu dibuktikan dengan uji pgTAP. Antarmuka bisa salah; kebijakan basis data tidak boleh.",
       en: "Isolation between teachers, and between students, is enforced by row-level security in PostgreSQL rather than in the interface, then proven with pgTAP tests. An interface can be wrong; a database policy must not be.",
@@ -98,6 +101,7 @@ export const steps: { title: L; detail: L }[] = [
   },
   {
     title: { id: "Kirim bertahap", en: "Ship in phases" },
+    flow: { id: ["Fase 1", "Fase 2", "Fase 3", "Dipakai sekolah"], en: ["Phase 1", "Phase 2", "Phase 3", "In use at school"] },
     detail: {
       id: "Setiap fase meninggalkan sesuatu yang benar-benar bisa dipakai sekolah, dan bagian yang belum selesai ditandai apa adanya. Itu sebabnya status di daftar proyek ditulis jujur: tayang, dikembangkan, atau purwarupa.",
       en: "Each phase leaves something a school can actually use, and anything unfinished is labelled as such. That is why the status in the project list is written plainly: live, in development, or prototype.",

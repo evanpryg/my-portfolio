@@ -33,17 +33,27 @@ export function Stack({ lang }: { lang: Lang }) {
       <div className="mt-12 border-t border-surface-2">
         {stack.map((g) => (
           <div key={g.name.en} data-reveal className="grid gap-5 border-b border-surface-2 py-8 sm:grid-cols-12 sm:gap-8">
-            <h3 className="flex items-baseline gap-2.5 sm:col-span-4">
-              <span className="display text-[length:var(--step-lead)]">{g.name[lang]}</span>
-              <span className="text-[length:var(--step-small)] text-accent">
-                {g.items.length} {t.stackItems}
-              </span>
-            </h3>
+            <div className="sm:col-span-4">
+              <h3 className="flex items-baseline gap-2.5">
+                <span className="display text-[length:var(--step-lead)]">{g.name[lang]}</span>
+                <span className="text-[length:var(--step-small)] text-accent">
+                  {g.items.length} {t.stackItems}
+                </span>
+              </h3>
+              <p className="mt-2 max-w-[34ch] text-[length:var(--step-small)] text-muted">{g.note[lang]}</p>
+            </div>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-4 sm:col-span-8 lg:grid-cols-3">
               {g.items.map((it) => (
-                <li key={it.name} className="flex items-center gap-3">
+                <li key={it.name} className="flex items-start gap-3">
                   <Mark name={it.name} icon={it.icon} />
-                  <span className="text-[length:var(--step-body)]">{it.name}</span>
+                  <span>
+                    <span className="block text-[length:var(--step-body)] leading-tight">{it.name}</span>
+                    {(it.used || it.from) && (
+                      <span className="mt-0.5 block text-[length:var(--step-small)] text-muted">
+                        {it.used ? `${it.used} ${t.stackProjects}` : it.from}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

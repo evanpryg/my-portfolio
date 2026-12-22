@@ -116,10 +116,23 @@ export function Projects({ lang }: { lang: Lang }) {
                         className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <span className="absolute inset-0 grid place-items-center px-6 text-center">
-                        <span className="inline-flex items-center gap-2 text-[length:var(--step-small)] text-muted">
-                          {p.liveUrl ? <Lock size={14} /> : <Terminal size={14} />}
+                      <span
+                        className="absolute inset-0 flex flex-col justify-between p-6 transition-transform duration-700 group-hover:scale-[1.02]"
+                        style={{ backgroundColor: category.tint }}
+                      >
+                        <span className="flex items-center gap-2 text-[length:var(--step-small)] font-semibold text-accent">
+                          {p.liveUrl ? <Lock size={13} /> : <Terminal size={13} />}
                           {p.liveUrl ? t.locked : t.notPublic}
+                        </span>
+                        <span>
+                          <span className="display block text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.05] text-ink">
+                            {p.name}
+                          </span>
+                          {p.technologies.length > 0 && (
+                            <span className="mt-2 block text-[length:var(--step-small)] text-muted">
+                              {p.technologies.slice(0, 3).join(" · ")}
+                            </span>
+                          )}
                         </span>
                       </span>
                     )}
@@ -127,13 +140,13 @@ export function Projects({ lang }: { lang: Lang }) {
 
                   <span className="mt-5 block text-[length:var(--step-small)] font-semibold text-accent">
                     {category.name[lang]}
+                    <span className="text-muted"> · {t.status[p.status]}</span>
                   </span>
                   <span className="mt-1.5 flex items-start justify-between gap-3">
                     <span className="display text-[length:var(--step-lead)] group-hover:text-accent">{p.name}</span>
                     <ArrowUpRight size={19} className="mt-1 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                   </span>
                   <span className="mt-2 block text-[length:var(--step-body)] leading-[1.6] text-muted">{p.summary[lang]}</span>
-                  <span className="mt-2 block text-[length:var(--step-small)] text-muted">{t.status[p.status]}</span>
                 </Link>
               </li>
             );
