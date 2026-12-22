@@ -6,28 +6,22 @@ import { AnswerSheet } from "./AnswerSheet";
 export function ProjectIndex({ lang }: { lang: Lang }) {
   const t = ui[lang];
   return (
-    <section
-      id="index"
-      className="edge scroll-mt-6 pt-28 sm:pt-40"
-      style={
-        {
-          // One size for every cell in the line-up.
-          "--row": "var(--step-lead)",
-          "--rowsub": "var(--step-body)",
-        } as React.CSSProperties
-      }
-    >
-      <div data-reveal className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-        <h2 className="chapter">{t.indexTitle}</h2>
+    <section id="index" className="edge scroll-mt-20 py-16 sm:py-24">
+      <div data-reveal className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+        <h2 className="display text-[length:var(--step-section)]">{t.indexTitle}</h2>
         <p className="text-[length:var(--step-small)] text-muted">{t.indexNote}</p>
       </div>
 
       <AnswerSheet lang={lang} />
 
-      <p data-reveal className="mt-20 max-w-[62ch] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.3]">
-        <span className="text-muted">{t.builtWith} </span>
-        {technologies.join(", ")}.
-      </p>
+      <div data-reveal className="mt-16 border-t border-surface-2 pt-8">
+        <h3 className="text-[length:var(--step-small)] font-semibold text-muted">{t.builtWith}</h3>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {technologies.map((x) => (
+            <li key={x} className="rounded-full bg-surface px-4 py-2 text-[length:var(--step-small)] font-medium">{x}</li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

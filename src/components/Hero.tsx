@@ -1,64 +1,59 @@
-import Link from "next/link";
+import Image from "next/image";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { ui } from "@/data/i18n";
 import { profile } from "@/data/profile";
 import type { Lang } from "@/data/types";
 
-/**
- * "Name across the middle" — paper and ink, no picture. The four corners
- * carry everything else; the name holds the vertical centre on one line.
- */
-export function Hero({ lang, otherHref }: { lang: Lang; otherHref: string }) {
+/** The name runs edge to edge; the portrait stands in front of it. */
+export function Hero({ lang }: { lang: Lang }) {
   const t = ui[lang];
-  const links = [
-    { href: "#work", label: t.selected },
-    { href: "#index", label: t.indexTitle },
-    { href: "#record", label: t.recordTitle + " " + t.recordTitle2 },
-  ];
 
   return (
-    <section className="edge flex min-h-[74svh] flex-col justify-between gap-10 py-[var(--edge)] sm:min-h-[100svh] sm:gap-12">
-      <div className="flex items-start justify-between gap-8">
-        <div className="max-w-[36ch]">
-          <p className="text-[length:var(--step-body)] leading-[1.35]">{t.heroNote}</p>
-          <a
-            href="#work"
-            className="mt-5 inline-block bg-ink px-6 py-3 text-[length:var(--step-small)] text-bg transition-[background-color] duration-200 hover:bg-accent"
-          >
-            {t.heroAction}
+    <section className="edge pb-16 pt-8 sm:pb-20 sm:pt-12">
+      <p data-reveal className="display mx-auto max-w-[22ch] text-center text-[length:var(--step-lead)]">
+        {t.heroTop1}
+        <br />
+        {t.heroTop2}
+      </p>
+
+      <div className="relative mt-6 pt-[clamp(3rem,9.5vw,9rem)] sm:mt-8">
+        <h1 className="wordmark text-center">
+          {profile.shortName.toUpperCase()}
+          <span className="sr-only"> — {profile.roles[lang].join(", ")}</span>
+        </h1>
+        <Image
+          src="/assets/portrait-hero.png"
+          alt={`Portrait of ${profile.name}`}
+          width={1000}
+          height={1126}
+          priority
+          sizes="(min-width:1024px) 20rem, (min-width:640px) 15rem, 9rem"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-[clamp(5.75rem,19vw,18rem)] w-auto -translate-x-1/2 select-none"
+        />
+      </div>
+
+      <p data-reveal className="mx-auto mt-6 max-w-[52ch] text-center text-[length:var(--step-body)] text-muted">
+        {t.heroNote}
+      </p>
+
+      <div data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+        <a
+          href="#index"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[length:var(--step-small)] font-semibold text-bg transition-colors hover:bg-accent"
+        >
+          {t.heroAction}
+          <ArrowDown size={15} />
+        </a>
+        {profile.cv ? (
+          <a href={profile.cv} download className="inline-flex min-h-12 items-center gap-1.5 text-[length:var(--step-small)] font-semibold underline underline-offset-4 hover:text-accent">
+            {t.cv}
           </a>
-        </div>
-
-        <nav aria-label="Primary" className="shrink-0 text-right text-[length:var(--step-small)]">
-          <ul className="hidden gap-5 sm:flex">
-            {links.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="underline-offset-4 hover:text-accent hover:underline">{l.label}</a>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={otherHref}
-            lang={lang === "id" ? "en" : "id"}
-            aria-label={t.otherLabel}
-            className="mt-0 inline-block underline-offset-4 hover:text-accent hover:underline sm:mt-3"
-          >
-            {t.other}
-          </Link>
-        </nav>
+        ) : null}
+        <a href="#contact" className="inline-flex min-h-12 items-center gap-1.5 text-[length:var(--step-small)] font-semibold underline underline-offset-4 hover:text-accent">
+          {t.connect}
+          <ArrowUpRight size={14} />
+        </a>
       </div>
-
-      {/* The name, with the kind of work on its own line beneath it. */}
-      <div>
-        <h1 className="wordmark wordmark-scroll -ml-[0.055em]">{profile.shortName}</h1>
-        <p className="mt-4 max-w-[36ch] text-[length:var(--step-body)] sm:mt-6">{t.heroPlace}</p>
-      </div>
-
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[length:var(--step-small)]">
-        <li><a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">WhatsApp</a></li>
-        <li><a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">GitHub</a></li>
-        <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline">LinkedIn</a></li>
-        <li><a href="#contact" className="underline-offset-4 hover:text-accent hover:underline">Email</a></li>
-      </ul>
     </section>
   );
 }
