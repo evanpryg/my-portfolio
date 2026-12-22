@@ -25,8 +25,8 @@ export function Nav({ lang, otherHref }: { lang: Lang; otherHref: string }) {
     };
   }, []);
 
-  const links = (["about", "work", "index", "how", "contact"] as const).map((k) => ({
-    href: `${base}#${k === "index" ? "index" : k}`,
+  const links = (["about", "contributions", "stack", "projects", "contact"] as const).map((k) => ({
+    href: `${base}#${k}`,
     label: t.nav[k],
   }));
 

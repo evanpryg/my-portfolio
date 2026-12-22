@@ -101,7 +101,7 @@ export function ProjectPage({ project: p, lang }: { project: Project; lang: Lang
           <span className="display block text-[length:var(--step-section)] hover:text-accent">{next.name}</span>
           <span className="mt-1 block text-[length:var(--step-body)] text-muted">{t.nextProject}</span>
         </Link>
-        <Link href={`${t.home}#index`} className="mt-16 inline-flex min-h-11 items-center gap-2 text-[length:var(--step-small)] font-semibold hover:text-accent">
+        <Link href={`${t.home}#projects`} className="mt-16 inline-flex min-h-11 items-center gap-2 text-[length:var(--step-small)] font-semibold hover:text-accent">
           <ArrowLeft size={16} /> {t.back}
         </Link>
       </article>

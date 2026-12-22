@@ -20,9 +20,9 @@ export function HowIWork({ lang }: { lang: Lang }) {
         </div>
 
         <div data-reveal className="mt-12 grid gap-6 sm:grid-cols-12">
-          <p className="display text-[length:var(--step-head)] text-accent sm:col-span-3">
+          <p className="display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-accent sm:col-span-3">
             {String(at + 1).padStart(2, "0")}
-            <span className="text-[length:var(--step-body)] font-medium text-muted"> / {String(steps.length).padStart(2, "0")}</span>
+            <span className="ml-1 align-top text-[length:var(--step-body)] font-medium text-muted">/ {String(steps.length).padStart(2, "0")}</span>
           </p>
           <div className="sm:col-span-9">
             <h3 className="display text-[length:var(--step-section)]">{step.title[lang]}</h3>

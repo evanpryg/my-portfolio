@@ -38,7 +38,7 @@ export function Hero({ lang }: { lang: Lang }) {
 
       <div data-reveal className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
         <a
-          href="#index"
+          href="#projects"
           className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[length:var(--step-small)] font-semibold text-bg transition-colors hover:bg-accent"
         >
           {t.heroAction}

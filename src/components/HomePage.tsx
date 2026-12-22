@@ -1,14 +1,15 @@
 import type { Lang } from "@/data/types";
 import { About } from "./About";
 import { ContactField } from "./ContactField";
+import { Contributions } from "./Contributions";
 import { Footer } from "./Footer";
 import { Hero } from "./Hero";
 import { HowIWork } from "./HowIWork";
 import { Marquee } from "./Marquee";
 import { Nav } from "./Nav";
-import { ProjectIndex } from "./ProjectIndex";
+import { Projects } from "./Projects";
 import { RecordTable } from "./RecordTable";
-import { SelectedWork } from "./SelectedWork";
+import { Stack } from "./Stack";
 
 export function HomePage({ lang }: { lang: Lang }) {
   return (
@@ -18,10 +19,11 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Hero lang={lang} />
         <Marquee lang={lang} />
         <About lang={lang} />
-        <SelectedWork lang={lang} />
         <HowIWork lang={lang} />
+        <Contributions lang={lang} />
+        <Stack lang={lang} />
+        <Projects lang={lang} />
         <RecordTable lang={lang} />
-        <ProjectIndex lang={lang} />
         <ContactField lang={lang} />
       </main>
       <Footer lang={lang} />
