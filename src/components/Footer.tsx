@@ -3,6 +3,7 @@ import { ui } from "@/data/i18n";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import type { Lang } from "@/data/types";
+import { Split } from "./Split";
 
 export function Footer({ lang }: { lang: Lang }) {
   const t = ui[lang];
@@ -11,9 +12,10 @@ export function Footer({ lang }: { lang: Lang }) {
     <footer className="edge bg-ink pb-10 pt-16 text-bg">
       <a
         href={`mailto:${profile.email}`}
+        data-reveal="split"
         className="display block text-[clamp(1.6rem,6.4vw,5.5rem)] break-words hover:text-accent"
       >
-        {profile.email}
+        <Split text={profile.email} />
       </a>
 
       <div className="mt-12 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">

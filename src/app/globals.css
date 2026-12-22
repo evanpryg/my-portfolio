@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./cover.css";
 
 /* White ground, near-black grotesk, one green. The giant name carries the
    portrait in front of it; a marquee strip breaks the sections. */
@@ -16,6 +17,7 @@
 
 :root {
   color-scheme: light;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --edge: clamp(1.25rem, 4vw, 5rem);
 
   --step-small: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
@@ -95,16 +97,87 @@ body {
   .marquee-track { animation: none; }
 }
 
-/* Section entrances. Transform only, so nothing is ever hidden. */
-.js [data-reveal] { transform: translateY(1.25rem); }
+.marquee:hover .marquee-track, .marquee:focus-visible .marquee-track { animation-play-state: paused; }
 
-.js [data-reveal="in"] {
-  transform: none;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+/* ── Entrances ──
+   MotionLayer marks an element `data-in` when it enters the screen. The hidden
+   states need `.js` on <html>, which an inline script removes again if the page
+   never hydrates, so nothing can stay hidden. Print and reduced motion skip it. */
+.mask {
+  display: inline-block;
+  max-width: 100%;
+  /* Clip top and bottom only: tight tracking lets letters overhang the sides. */
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-block: 0.14em 0.22em;
+  margin-block: -0.14em -0.22em;
+  vertical-align: baseline;
+}
+.mask > span { display: inline-block; max-width: 100%; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-reveal=""] { transition: transform 0.8s var(--ease) var(--d, 0ms), opacity 0.6s linear var(--d, 0ms); }
+  .js [data-reveal=""]:not([data-in]) { transform: translateY(2rem); opacity: 0; }
+
+  .js [data-reveal="split"] .mask > span { transform-origin: 0 100%; transition: transform 0.9s var(--ease) calc(var(--d, 0ms) + var(--i) * 60ms); }
+  .js [data-reveal="split"]:not([data-in]) .mask > span { transform: translateY(115%) rotate(5deg); }
+
+  /* A picture opens from its foot while the photograph settles back. */
+  .js [data-reveal="img"] .frame { transition: clip-path 1.1s var(--ease) var(--d, 0ms); clip-path: inset(0); }
+  .js [data-reveal="img"] .frame > * { transition: transform 1.5s var(--ease) var(--d, 0ms); }
+  .js [data-reveal="img"]:not([data-in]) .frame { clip-path: inset(100% 0 0 0); }
+  .js [data-reveal="img"]:not([data-in]) .frame > * { transform: scale(1.3); }
+
+  .js [data-reveal="rows"] [data-row] { transition: transform 0.7s var(--ease) calc(var(--i) * 50ms), opacity 0.5s linear calc(var(--i) * 50ms); }
+  .js [data-reveal="rows"]:not([data-in]) [data-row] { transform: translateY(1.25rem); opacity: 0; }
+
+  /* The year fills in week by week. */
+  .js [data-reveal="cells"] [data-cell] { transition: scale 0.45s var(--ease) calc(var(--c) * 16ms); }
+  .js [data-reveal="cells"]:not([data-in]) [data-cell] { scale: 0; }
+
+  /* Text that is replaced in place, such as the steps. */
+  .split-now .mask > span { animation: letter-up 0.7s var(--ease) calc(var(--i) * 45ms) both; }
+
+  /* Hero, on load and without waiting for script. */
+  .hero-letter { display: inline-block; animation: letter-up 1s var(--ease) calc(var(--i) * 45ms) both; }
+  .hero-portrait { transform-origin: 50% 100%; animation: portrait-up 1.1s var(--ease) 0.5s both; }
+
+  /* Scroll-linked, where the browser supports it; otherwise simply at rest. */
+  @supports (animation-timeline: view()) {
+    .hero-portrait {
+      animation: portrait-up 1.1s var(--ease) 0.5s both, portrait-grow linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0px 70vh;
+    }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .lit { view-timeline: --lit block; }
+    .lit > span {
+      animation: lit linear both;
+      animation-timeline: --lit;
+      animation-range: cover calc(10% + var(--at) * 34%) cover calc(16% + var(--at) * 34%);
+    }
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { transform: none; }
+@keyframes letter-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes portrait-up { from { transform: translateY(22%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes portrait-grow { from { scale: 1; } to { scale: 1.14; } }
+@keyframes drift { from { translate: 0 -4%; } to { translate: 0 4%; } }
+@keyframes lit { from { opacity: 0.22; } to { opacity: 1; } }
+
+/* An underline that draws itself, for card titles and plain links. */
+@utility sweep {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  padding-bottom: 0.08em;
+  transition: background-size 0.5s var(--ease);
+  &:is(:hover, :focus-visible), .group:is(:hover, :focus-visible) & { background-size: 100% 2px; }
+}
+
+/* How I work: on a tall desktop screen the section holds still while the
+   scroll walks through its steps. Elsewhere it is an ordinary section. */
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .walk { height: calc(100vh + var(--n) * 45vh); }
+  .walk-stage { position: sticky; top: 4rem; min-height: calc(100vh - 4rem); display: grid; align-content: center; }
 }
 
 /* Light-backed screenshots drop their white into the page. */
@@ -112,6 +185,6 @@ body {
 
 /* Replayed each time the active step changes. */
 @keyframes step-in {
-  from { opacity: 0; transform: translateY(0.9rem); }
+  from { opacity: 0; transform: translateY(1.25rem); }
   to { opacity: 1; transform: none; }
 }

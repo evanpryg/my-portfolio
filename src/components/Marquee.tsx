@@ -18,7 +18,7 @@ export function Marquee({ lang }: { lang: Lang }) {
     <a
       href={`mailto:${profile.email}`}
       aria-label={`${t.marquee} ${t.marqueeCta}`}
-      className="block overflow-hidden border-y border-surface-2 py-5 sm:py-7"
+      className="marquee block overflow-hidden border-y border-surface-2 py-5 sm:py-7"
     >
       <span aria-hidden className="marquee-track">
         {/* Twice, so one full translation loops without a seam. */}

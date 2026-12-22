@@ -1,20 +1,21 @@
 import { ui } from "@/data/i18n";
 import { records } from "@/data/journey";
 import type { Lang } from "@/data/types";
+import { Split } from "./Split";
 
 export function RecordTable({ lang }: { lang: Lang }) {
   const t = ui[lang];
   return (
     <section id="record" className="edge scroll-mt-20 pb-4">
-      <h2 data-reveal className="display text-[length:var(--step-section)]">
-        {t.recordTitle} {t.recordTitle2}
+      <h2 data-reveal="split" className="display text-[length:var(--step-section)]">
+        <Split text={`${t.recordTitle} ${t.recordTitle2}`} />
       </h2>
 
-      <table data-reveal className="mt-6 w-full border-collapse text-left">
+      <table data-reveal="rows" className="mt-6 w-full border-collapse text-left">
         <caption className="sr-only">{t.recordTitle} {t.recordTitle2}</caption>
         <tbody>
-          {records.map((r) => (
-            <tr key={r.title.en} className="border-b border-surface-2">
+          {records.map((r, i) => (
+            <tr key={r.title.en} data-row style={{ "--i": i } as React.CSSProperties} className="border-b border-surface-2">
               <th scope="row" className="w-[14%] py-3 pr-4 align-top text-[length:var(--step-small)] font-medium tabular-nums text-muted">
                 {r.year}
               </th>

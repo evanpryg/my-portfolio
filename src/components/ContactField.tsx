@@ -6,6 +6,7 @@ import { ui } from "@/data/i18n";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import type { Lang } from "@/data/types";
+import { Split } from "./Split";
 
 /** No backend: the field composes a mailto, so nothing is sent to this site. */
 export function ContactField({ lang }: { lang: Lang }) {
@@ -16,14 +17,16 @@ export function ContactField({ lang }: { lang: Lang }) {
   return (
     <section id="contact" className="edge scroll-mt-20 py-16 sm:py-24">
       <div className="grid gap-12 sm:grid-cols-12 sm:gap-8">
-        <div data-reveal className="sm:col-span-7">
-          <h2 className="display text-[length:var(--step-head)]">
-            {t.contactPrompt1}
+        <div className="sm:col-span-7">
+          <h2 data-reveal="split" className="display text-[length:var(--step-head)]">
+            <Split text={t.contactPrompt1} />
             <br />
-            {t.contactPrompt2}
+            <Split text={t.contactPrompt2} from={2} />
           </h2>
 
           <form
+            data-reveal
+            style={{ "--d": "200ms" } as React.CSSProperties}
             className="mt-8 max-w-[34rem]"
             onSubmit={(e) => {
               e.preventDefault();
@@ -50,9 +53,9 @@ export function ContactField({ lang }: { lang: Lang }) {
           </form>
         </div>
 
-        <dl data-reveal className="grid gap-5 text-[length:var(--step-body)] sm:col-span-4 sm:col-start-9 sm:self-end">
-          {[{ k: "Email", v: profile.email, h: `mailto:${profile.email}` }, ...socials.slice(0, 3).map((s) => ({ k: s.label, v: s.handle, h: s.href }))].map((r) => (
-            <div key={r.k} className="border-b border-surface-2 pb-3">
+        <dl data-reveal="rows" className="grid gap-5 text-[length:var(--step-body)] sm:col-span-4 sm:col-start-9 sm:self-end">
+          {[{ k: "Email", v: profile.email, h: `mailto:${profile.email}` }, ...socials.slice(0, 3).map((s) => ({ k: s.label, v: s.handle, h: s.href }))].map((r, i) => (
+            <div key={r.k} data-row style={{ "--i": i } as React.CSSProperties} className="border-b border-surface-2 pb-3">
               <dt className="text-[length:var(--step-small)] text-muted">{r.k}</dt>
               <dd className="mt-0.5">
                 <a href={r.h} target={r.h.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="font-medium underline underline-offset-4 hover:text-accent">

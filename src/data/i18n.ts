@@ -48,6 +48,7 @@ export const ui = {
     status: { Live: "Tayang", Prototype: "Purwarupa", Development: "Dikembangkan" },
     nextProject: "Proyek berikutnya",
     readMore: "Selengkapnya",
+    openProject: "Lihat proyek", screens: "Di dalam aplikasinya",
     askAbout: "Tanya tentang proyek ini",
   },
   en: {
@@ -94,6 +95,7 @@ export const ui = {
     status: { Live: "Live", Prototype: "Prototype", Development: "In development" },
     nextProject: "Next project",
     readMore: "Read more",
+    openProject: "View project", screens: "Inside the app",
     askAbout: "Ask about this project",
   },
 } as const;

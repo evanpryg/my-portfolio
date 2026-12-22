@@ -1,0 +1,180 @@
+/* Project covers. Everything is measured in cqw (1% of the cover's width), so
+   the same drawing serves a phone card and the full-width detail page. */
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  isolation: isolate;
+  color: var(--ink);
+}
+
+.cover-field { position: absolute; inset: 0; background: var(--bg); }
+
+.cover-title {
+  position: absolute;
+  z-index: 1;
+  top: 6.5cqw;
+  left: 6cqw;
+  font-size: var(--fs);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.cover-title .mask { display: block; }
+
+.cover-art, .cover-lift { position: absolute; inset: 0; }
+/* Where the title ends, so a device always starts just below it. */
+.cover-art { --below: calc(var(--fs) * 1.9 + 10.5cqw); }
+
+/* ── Devices ── */
+.device { position: absolute; display: block; }
+.device-window {
+  overflow: hidden;
+  border-radius: 1.6cqw;
+  background: #fff;
+  box-shadow: 0 1.5cqw 4.5cqw rgb(0 0 0 / 0.2);
+}
+.device-bar { display: flex; align-items: center; gap: 0.9cqw; height: 3.6cqw; padding-left: 1.8cqw; background: #ececec; }
+.device-bar i { width: 1.15cqw; height: 1.15cqw; border-radius: 50%; background: #b9b9b9; }
+.device-window.is-dark { background: #111; }
+.is-dark .device-bar { background: #26282c; }
+.is-dark .device-bar i { background: #5b5e66; }
+
+.device-phone {
+  padding: 1cqw;
+  border-radius: 4.6cqw;
+  background: #0b0b0c;
+  box-shadow: 0 1.5cqw 4.5cqw rgb(0 0 0 / 0.24);
+}
+.device-phone > span { display: block; overflow: hidden; border-radius: 3.7cqw; }
+
+.device-laptop .lid {
+  display: block;
+  overflow: hidden;
+  margin-inline: 7%;
+  border: 1.3cqw solid #0b0b0c;
+  border-bottom-width: 1.8cqw;
+  border-radius: 2cqw 2cqw 0 0;
+  background: #0b0b0c;
+}
+.device-laptop .base { display: block; height: 2.1cqw; border-radius: 0 0 2.4cqw 2.4cqw; background: #d4d6d9; box-shadow: 0 1.4cqw 3cqw rgb(0 0 0 / 0.2); }
+
+.device-tablet {
+  overflow: hidden;
+  border: 1.4cqw solid #0b0b0c;
+  border-radius: 3.4cqw;
+  background: #0b0b0c;
+  box-shadow: 0 1.5cqw 4.5cqw rgb(0 0 0 / 0.24);
+}
+.device-paper { background: #fff; box-shadow: 0 1.5cqw 4.5cqw rgb(0 0 0 / 0.2); }
+
+/* ── Layouts ── `--r` is the resting tilt; a hover sets the device straight. */
+[data-layout="window"] .device { left: 14cqw; top: var(--below); width: 94cqw; }
+[data-layout="window-left"] .device { right: 14cqw; top: var(--below); width: 94cqw; }
+[data-layout="tilt"] .device { left: 13cqw; top: calc(var(--below) + 4cqw); width: 98cqw; --r: -7deg; }
+[data-layout="low"] .cover-title { top: auto; bottom: 6.5cqw; }
+[data-layout="low"] .device { left: 6cqw; bottom: var(--below); width: 88cqw; }
+[data-layout="stack"] .device { left: 22cqw; top: calc(var(--below) + 7cqw); width: 84cqw; }
+[data-layout="stack"] .behind { left: 6cqw; top: var(--below); width: 80cqw; }
+[data-layout="laptop"] .device { left: 11cqw; top: var(--below); width: 78cqw; }
+[data-layout="duo"] .device-window { left: 6cqw; top: var(--below); width: 80cqw; }
+[data-layout="duo"] .device-phone { right: 6cqw; top: calc(var(--below) + 4cqw); width: 23cqw; }
+[data-layout="phone"] .device { right: 7cqw; top: 9cqw; width: 37cqw; --r: 5deg; }
+[data-layout="phones"] .device { width: 28cqw; }
+[data-layout="phones"] .p-1 { left: 7cqw; top: calc(var(--below) + 4cqw); --r: -5deg; }
+[data-layout="phones"] .p-2 { left: 36cqw; top: var(--below); z-index: 1; }
+[data-layout="phones"] .p-3 { left: 65cqw; top: calc(var(--below) + 4cqw); --r: 5deg; }
+[data-layout="phones"] .p-2:last-child { left: 49cqw; }
+[data-layout="phones"] .p-1:nth-last-child(2) { left: 18cqw; }
+[data-layout="tablet"] .device { right: -8cqw; top: 12cqw; width: 52cqw; --r: -4deg; }
+[data-layout="paper"] .device { left: 18cqw; top: calc(var(--below) + 3cqw); width: 74cqw; --r: -6deg; }
+
+/* Wide covers (the project page) set the title beside the device instead. */
+@container (min-aspect-ratio: 3/2) {
+  .cover-title, [data-layout="low"] .cover-title { top: 5cqw; bottom: auto; left: 5cqw; font-size: min(6.6cqw, calc(var(--fs) * 0.44)); }
+  [data-layout="phone"] .cover-title, [data-layout="tablet"] .cover-title { font-size: min(7.6cqw, calc(var(--fs) * 0.8)); }
+  [data-layout="window"] .device, [data-layout="window-left"] .device { left: 46cqw; right: auto; top: 11cqw; width: 66cqw; }
+  [data-layout="tilt"] .device { left: 45cqw; top: 14cqw; width: 66cqw; }
+  [data-layout="low"] .device { left: 46cqw; top: auto; bottom: 9cqw; width: 66cqw; }
+  [data-layout="stack"] .device { left: 52cqw; top: 19cqw; width: 58cqw; }
+  [data-layout="stack"] .behind { left: 45cqw; top: 9cqw; width: 58cqw; }
+  [data-layout="laptop"] .device { left: 43cqw; top: 11cqw; width: 60cqw; }
+  [data-layout="duo"] .device-window { left: 45cqw; top: 9cqw; width: 62cqw; }
+  [data-layout="duo"] .device-phone { right: auto; left: 38cqw; top: 23cqw; width: 16cqw; }
+  [data-layout="phone"] .device { right: 14cqw; top: 6cqw; width: 26cqw; }
+  [data-layout="phones"] .device { width: 17cqw; }
+  [data-layout="phones"] .p-1 { left: 47cqw; top: 13cqw; }
+  [data-layout="phones"] .p-2 { left: 64cqw; top: 8cqw; }
+  [data-layout="phones"] .p-3 { left: 81cqw; top: 13cqw; }
+  [data-layout="phones"] .p-1:nth-last-child(2) { left: 50cqw; }
+  [data-layout="phones"] .p-2:last-child { left: 70cqw; }
+  [data-layout="tablet"] .device { right: 10cqw; top: 9cqw; width: 36cqw; }
+  [data-layout="paper"] .device { left: 48cqw; top: 9cqw; width: 42cqw; }
+}
+
+.device { rotate: var(--r, 0deg); }
+
+/* ── The arrow, which opens into its label ── */
+.cover-go {
+  position: absolute;
+  right: 4cqw;
+  bottom: 4cqw;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding-left: 1.15rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-size: var(--step-small);
+  font-weight: 600;
+  clip-path: inset(0 0 0 calc(100% - 2.75rem) round 999px);
+}
+.has-dark-app .cover-go { background: #fff; color: #111; }
+.cover-go svg { width: 2.75rem; height: 1.2rem; }
+.cover-go > span { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-lift { transform-origin: 50% 100%; transition: transform 0.7s var(--ease); }
+  .device { transition: rotate 0.7s var(--ease), translate 0.7s var(--ease); }
+  .cover-go { transition: clip-path 0.45s var(--ease); }
+  .cover-go svg, .cover-go > span { transition: transform 0.45s var(--ease), opacity 0.3s linear; }
+  .cover-go > span { transform: translateX(0.75rem); }
+}
+.group:is(:hover, :focus-visible) .cover-go { clip-path: inset(0 round 999px); }
+.group:is(:hover, :focus-visible) .cover-go > span { transform: none; opacity: 1; }
+.group:is(:hover, :focus-visible) .cover-go svg { transform: rotate(45deg); }
+.group:is(:hover, :focus-visible) .cover-lift { transform: scale(1.03); }
+.group:is(:hover, :focus-visible) .device { rotate: calc(var(--r, 0deg) * 0.25); }
+.group:is(:hover, :focus-visible) [data-layout="phones"] .p-1 { translate: -1.5cqw -1cqw; }
+.group:is(:hover, :focus-visible) [data-layout="phones"] .p-3 { translate: 1.5cqw -1cqw; }
+.group:is(:hover, :focus-visible) [data-layout="duo"] .device-phone { translate: 0 -2.5cqw; }
+.group:is(:hover, :focus-visible) [data-layout="stack"] .behind { translate: 0 -2cqw; }
+.group:is(:hover, :focus-visible) [data-layout="low"] .cover-lift { transform-origin: 50% 0; }
+
+/* ── Entrance: the field opens, the lines rise, the device follows ── */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .cover .cover-field { transition: clip-path 0.9s var(--ease) var(--d, 0ms); clip-path: inset(0); }
+  .js .cover .mask > span { transition: transform 0.8s var(--ease) calc(var(--d, 0ms) + 260ms + var(--i) * 90ms); }
+  .js .cover .cover-art { transition: transform 1s var(--ease) calc(var(--d, 0ms) + 380ms), opacity 0.4s linear calc(var(--d, 0ms) + 380ms); }
+  .js .cover .cover-go { transition: clip-path 0.45s var(--ease), opacity 0.4s linear, scale 0.6s var(--ease); }
+
+  .js .cover:not([data-in]) .cover-field { clip-path: inset(100% 0 0 0); }
+  .js .cover:not([data-in]) .mask > span { transform: translateY(115%); }
+  .js .cover:not([data-in]) .cover-art { transform: translateY(26cqw); opacity: 0; }
+  .js .cover[data-layout="low"]:not([data-in]) .cover-art { transform: translateY(-26cqw); }
+  .js .cover:not([data-in]) .cover-go { opacity: 0; scale: 0.4; }
+
+  /* A slow drift while the card crosses the screen. */
+  @supports (animation-timeline: view()) {
+    .cover { view-timeline: --cover block; }
+    .cover-art { animation: cover-drift linear both; animation-timeline: --cover; }
+    [data-layout="low"] .cover-art { animation-name: cover-drift-up; }
+  }
+}
+/* Away from the title and back to rest, so the two never touch. */
+@keyframes cover-drift { from { translate: 0 6cqw; } to { translate: 0 0; } }
+@keyframes cover-drift-up { from { translate: 0 0; } to { translate: 0 -6cqw; } }

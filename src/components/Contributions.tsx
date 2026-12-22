@@ -2,6 +2,7 @@ import { ui } from "@/data/i18n";
 import { profile } from "@/data/profile";
 import { getContributions } from "@/lib/contributions";
 import type { Lang } from "@/data/types";
+import { Split } from "./Split";
 
 /** Five steps from the page tint to the accent, as GitHub's own scale reads. */
 const LEVEL = [
@@ -59,14 +60,15 @@ export async function Contributions({ lang }: { lang: Lang }) {
 
   return (
     <section id="contributions" className="edge scroll-mt-20 py-16 sm:py-24">
-      <h2 className="display max-w-[14ch] text-[length:var(--step-head)]">{t.contribTitle}</h2>
-      <p className="mt-5 max-w-[56ch] text-muted">{t.contribNote}</p>
+      <h2 data-reveal="split" className="display max-w-[14ch] text-[length:var(--step-head)]"><Split text={t.contribTitle} /></h2>
+      <p data-reveal className="mt-5 max-w-[56ch] text-muted">{t.contribNote}</p>
 
-      <div data-reveal className="mt-10 overflow-x-auto rounded-2xl border border-surface-2 bg-bg p-5 sm:p-7">
-        {/* Columns share the width, so the year fills the panel at any size. */}
-        <div className="grid min-w-[42rem] grid-cols-[2.25rem_1fr] gap-x-2">
+      <div data-reveal="cells" dir="rtl" className="mt-10 overflow-x-auto rounded-2xl border border-surface-2 bg-bg p-5 sm:p-7">
+        {/* Columns share the width, so the year fills the panel at any size. Where
+            it scrolls (phones), `rtl` on the panel opens it on the latest weeks. */}
+        <div dir="ltr" className="grid min-w-[42rem] grid-cols-[2.25rem_1fr] gap-x-2">
           <span />
-          <div className="hidden grid-rows-1 gap-[3px] text-[11px] text-muted sm:grid" style={cols}>
+          <div className="grid grid-rows-1 gap-[3px] text-[11px] text-muted" style={cols}>
             {weeks.map((_, i) => {
               const label = monthAt.get(i);
               return label ? (
@@ -91,6 +93,8 @@ export async function Contributions({ lang }: { lang: Lang }) {
                 d ? (
                   <span
                     key={`${i}-${j}`}
+                    data-cell
+                    style={{ "--c": i } as React.CSSProperties}
                     className={`aspect-square w-full rounded-[2px] ${LEVEL[d.level]}`}
                     title={`${d.count} ${t.contribUnit} · ${fmt(d.date)}`}
                   />

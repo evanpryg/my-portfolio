@@ -1,21 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Lock, Terminal } from "lucide-react";
+import { ArrowLeft, Terminal } from "lucide-react";
 import { categories } from "@/data/categories";
 import { projectPath, ui } from "@/data/i18n";
 import { projects } from "@/data/projects";
 import type { Lang, Project } from "@/data/types";
+import { Cover } from "./Cover";
 import { Footer } from "./Footer";
 import { Nav } from "./Nav";
+import { Split } from "./Split";
 
 export function ProjectPage({ project: p, lang }: { project: Project; lang: Lang }) {
   const t = ui[lang];
   const category = categories.find((c) => c.key === p.category)!;
   const here = projects.findIndex((x) => x.slug === p.slug);
-  /** Other projects that have a picture, so the page ends on real work. */
-  const more = projects
-    .filter((x) => x.slug !== p.slug && x.images[0])
-    .slice(0, 4);
+  /** Four neighbours from the same category first, then the rest in order. */
+  const others = [...projects.slice(here + 1), ...projects.slice(0, here)];
+  const more = [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 4);
+  const { shots } = p.cover;
+  const upright = shots.every((s) => s.h > s.w);
   const next = projects[(here + 1) % projects.length]!;
 
   return (
@@ -26,7 +29,7 @@ export function ProjectPage({ project: p, lang }: { project: Project; lang: Lang
 
         <div className="mt-6 grid gap-10 sm:grid-cols-12 sm:gap-8">
           <div className="sm:col-span-7">
-            <h1 data-reveal className="display max-w-[16ch] text-[clamp(2.25rem,6vw,4.5rem)]">{p.name}</h1>
+            <h1 data-reveal="split" className="display max-w-[16ch] text-[clamp(2.25rem,6vw,4.5rem)]"><Split text={p.name} /></h1>
             <p data-reveal className="mt-4 text-[length:var(--step-small)] text-muted">
               {category.name[lang]} · {t.status[p.status]}
             </p>
@@ -62,35 +65,38 @@ export function ProjectPage({ project: p, lang }: { project: Project; lang: Lang
           <p className="mt-10 max-w-[62ch] rounded-xl bg-surface p-5 text-[length:var(--step-body)] leading-[1.6]">{p.note[lang]}</p>
         )}
 
-        {p.images.length > 0 ? (
-          <div className="mt-14 space-y-10">
-            {p.images.map((src, k) => (
-              <div
-                key={src}
-                data-reveal
-                className={`relative overflow-hidden ${k === 0 ? "aspect-[16/10] rounded-xl" : "aspect-[16/10] rounded-xl sm:w-[72%]"}`}
-              >
-                <Image src={src} alt={`${p.name} — ${p.summary[lang]}`} fill sizes={k === 0 ? "100vw" : "(min-width:640px) 70vw, 100vw"} priority={k === 0} className="object-cover object-top" />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-14 inline-flex items-center gap-2 bg-surface px-4 py-3 text-[length:var(--step-body)] text-muted">
-            {p.liveUrl ? <Lock size={16} /> : <Terminal size={16} />}
-            {p.liveUrl ? t.locked : t.notPublic}
+        {!p.liveUrl && !p.githubUrl && p.status !== "Live" && (
+          <p className="mt-10 inline-flex items-center gap-2 rounded-xl bg-surface px-4 py-3 text-[length:var(--step-body)] text-muted">
+            <Terminal size={16} /> {t.notPublic}
           </p>
         )}
 
+        <Cover project={p} lang={lang} sizes="92vw" priority className="mt-14 sm:!aspect-[16/9]" />
+
+        {/* The same screens, flat and uncropped, for reading. */}
+        <h2 data-reveal="split" className="display mt-20 text-[length:var(--step-section)]"><Split text={t.screens} /></h2>
+        <div className={upright ? "mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" : "mt-8 grid gap-6 sm:grid-cols-12"}>
+          {shots.map((s, k) => (
+            <figure
+              key={s.src}
+              data-reveal="img"
+              className={upright ? "" : s.h > s.w ? "sm:col-span-4" : shots.length > 1 && k > 0 ? "sm:col-span-8" : "sm:col-span-12"}
+            >
+              <div className="frame overflow-hidden rounded-xl border border-surface-2">
+                <Image src={s.src} alt={`${p.name}: ${p.summary[lang]}`} width={s.w} height={s.h} sizes={upright ? "(min-width:1024px) 30vw, (min-width:640px) 46vw, 92vw" : "92vw"} className="block h-auto w-full" />
+              </div>
+            </figure>
+          ))}
+        </div>
+
         {/* More work, so the page ends on pictures rather than on a link. */}
-        <h2 data-reveal className="display mt-24 text-[length:var(--step-section)]">{t.selected}</h2>
-        <ul data-reveal className="mt-8 grid gap-8 sm:grid-cols-4 sm:gap-6">
+        <h2 data-reveal="split" className="display mt-24 text-[length:var(--step-section)]"><Split text={t.selected} /></h2>
+        <ul className="mt-8 grid gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {more.map((m, i) => (
-            <li key={m.slug} data-reveal style={{ "--d": `${i * 100}ms` } as React.CSSProperties}>
+            <li key={m.slug}>
               <Link href={projectPath(lang, m.slug)} className="group block">
-                <span className="relative block aspect-[16/10] overflow-hidden rounded-xl bg-surface">
-                  <Image src={m.images[0]!} alt={m.name} fill sizes="(min-width:640px) 23vw, 92vw" className="object-cover object-top" />
-                </span>
-                <span className="mt-3 block text-[length:var(--step-lead)] group-hover:text-accent">{m.name}</span>
+                <Cover project={m} lang={lang} sizes="(min-width:1024px) 23vw, (min-width:640px) 46vw, 92vw" action={t.openProject} style={{ "--d": `${i * 90}ms` } as React.CSSProperties} />
+                <span className="mt-3 block text-[length:var(--step-lead)] group-hover:text-accent"><span className="sweep">{m.name}</span></span>
                 <span className="mt-1 block text-[length:var(--step-body)] text-muted">{m.summary[lang]}</span>
               </Link>
             </li>
@@ -98,7 +104,7 @@ export function ProjectPage({ project: p, lang }: { project: Project; lang: Lang
         </ul>
 
         <Link href={projectPath(lang, next.slug)} data-reveal className="mt-8 block">
-          <span className="display block text-[length:var(--step-section)] hover:text-accent">{next.name}</span>
+          <span className="display block text-[length:var(--step-section)] hover:text-accent"><span className="sweep">{next.name}</span></span>
           <span className="mt-1 block text-[length:var(--step-body)] text-muted">{t.nextProject}</span>
         </Link>
         <Link href={`${t.home}#projects`} className="mt-16 inline-flex min-h-11 items-center gap-2 text-[length:var(--step-small)] font-semibold hover:text-accent">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectPage } from "@/components/ProjectPage";
-import { ogImage } from "@/components/RootShell";
+import { shareImage } from "@/components/RootShell";
 import { getProject, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,7 +12,7 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  const images = p.images[0] ? [p.images[0]] : [ogImage];
+  const images = [shareImage(p)];
   return {
     title: p.name,
     description: p.summary.id,
